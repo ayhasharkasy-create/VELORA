@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: velora-api
+    rootDir: server
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: velora-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: DB_PATH
+        value: /var/data/velora.sqlite
+      - key: DATA_DIR
+        value: /var/data
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_REDIRECT_URI
+        sync: false
+      - key: DISCORD_GUILD_ID
+        sync: false
+      - key: DISCORD_OWNER_ID
+        sync: false
+      - key: DISCORD_ADMIN_ROLE_IDS
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: FRONTEND_SUCCESS_URL
+        value: https://appassets.androidplatform.net/assets/index.html?discord=connected
+      - key: CORS_ORIGIN
+        value: https://appassets.androidplatform.net
+      - key: PAYMENT_PHONE
+        sync: false
+      - key: PAYMENT_RECIPIENT_NAME
+        value: VELORA
+      - key: PAYMENT_CURRENCY
+        value: LYD
+      - key: INVENTORY_ENCRYPTION_KEY
+        sync: false

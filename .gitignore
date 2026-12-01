@@ -1,0 +1,30 @@
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+*.log
+node_modules/
+.DS_Store
+server/*.backup*
+server/*.payment_backup
+server/cloud/
+
+# Android build files
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+# Temporary and backup files
+*.sqlite*
+server/src/*.backup*
+server/src/*backup*
+
+.env
+**/.env
+node_modules/
+**/node_modules/
+server/data/
